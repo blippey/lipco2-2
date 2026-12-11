@@ -3,13 +3,10 @@ import { ArrowRight, Expand, X } from 'lucide-react';
 import { COMPANY_ASSETS, type AssetSource } from './assets';
 import AssetImage from './AssetImage';
 
-type AssetCategory = 'all' | 'distribution' | 'manufacturing' | 'flex';
-
 interface PortfolioAsset {
   readonly id: string;
   readonly code: string;
   readonly title: string;
-  readonly category: Exclude<AssetCategory, 'all'>;
   readonly categoryLabel: string;
   readonly region: string;
   readonly summary: string;
@@ -26,7 +23,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     id: 'asset-01',
     code: 'Asset 01',
     title: 'San Fernando Valley Distribution Facility',
-    category: 'distribution',
     categoryLabel: 'Distribution & Logistics',
     region: 'San Fernando Valley, CA',
     summary:
@@ -42,7 +38,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     id: 'asset-02',
     code: 'Asset 02',
     title: 'Chatsworth Precision Manufacturing Complex',
-    category: 'manufacturing',
     categoryLabel: 'Manufacturing',
     region: 'Chatsworth, CA',
     summary:
@@ -58,7 +53,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     id: 'asset-03',
     code: 'Asset 03',
     title: 'Central Los Angeles Infill Logistics Center',
-    category: 'distribution',
     categoryLabel: 'Distribution & Logistics',
     region: 'Central Los Angeles, CA',
     summary:
@@ -74,7 +68,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     id: 'asset-04',
     code: 'Asset 04',
     title: 'Chatsworth Commercial Flex Industrial Building',
-    category: 'flex',
     categoryLabel: 'Flex Industrial',
     region: 'Chatsworth, CA',
     summary:
@@ -90,7 +83,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     id: 'asset-05',
     code: 'Asset 05',
     title: 'Valley Production & Industrial Storage Facility',
-    category: 'manufacturing',
     categoryLabel: 'Manufacturing',
     region: 'San Fernando Valley, CA',
     summary:
@@ -104,17 +96,9 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
   },
 ];
 
-const FILTER_OPTIONS: readonly { value: AssetCategory; label: string }[] = [
-  { value: 'all', label: 'All Portfolio Assets' },
-  { value: 'distribution', label: 'Distribution & Logistics' },
-  { value: 'manufacturing', label: 'Manufacturing' },
-  { value: 'flex', label: 'Flex Industrial' },
-];
-
 const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
   onSelectPropertyInquiry,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<AssetCategory>('all');
   const [selectedAsset, setSelectedAsset] = useState<PortfolioAsset | null>(null);
 
   useEffect(() => {
@@ -133,11 +117,6 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
     };
   }, [selectedAsset]);
 
-  const visibleAssets =
-    activeFilter === 'all'
-      ? PORTFOLIO_ASSETS
-      : PORTFOLIO_ASSETS.filter((asset) => asset.category === activeFilter);
-
   const handleRequestSimilar = (asset: PortfolioAsset) => {
     setSelectedAsset(null);
     if (onSelectPropertyInquiry) {
@@ -154,50 +133,22 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
   return (
     <section id="portfolio" className="py-20 md:py-28 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header + Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#0F4C81] mb-3">
-              Representative Portfolio · Managed Industrial Assets
-            </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight mb-4">
-              Our Industrial Portfolio
-            </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
-              Selected warehouse, manufacturing, and flex industrial properties across Chatsworth, the San Fernando Valley, and Central Los Angeles.
-            </p>
-          </div>
-
-          {/* Interactive Filter Controls */}
-          <div
-            role="group"
-            aria-label="Filter portfolio by asset category"
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg self-start lg:self-end"
-          >
-            {FILTER_OPTIONS.map((option) => {
-              const isSelected = activeFilter === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setActiveFilter(option.value)}
-                  aria-pressed={isSelected}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                    isSelected
-                      ? 'bg-white text-[#0B192C] shadow-xs'
-                      : 'text-slate-600 hover:text-[#0B192C]'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
+        {/* Section Header */}
+        <div className="max-w-2xl mb-12">
+          <p className="text-sm font-medium text-[#0F4C81] mb-3">
+            Representative Portfolio · Managed Industrial Assets
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight mb-4">
+            Our Industrial Portfolio
+          </h2>
+          <p className="text-base text-slate-600 leading-relaxed">
+            Selected warehouse, manufacturing, and flex industrial properties across Chatsworth, the San Fernando Valley, and Central Los Angeles.
+          </p>
         </div>
 
         {/* Structured Property Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {visibleAssets.map((asset) => (
+          {PORTFOLIO_ASSETS.map((asset) => (
             <article
               key={asset.id}
               className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-colors duration-150 hover:border-slate-300"
