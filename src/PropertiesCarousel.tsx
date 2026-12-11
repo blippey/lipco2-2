@@ -250,7 +250,7 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
                   <button
                     type="button"
-                    onClick={() => handleRequestSimilar(asset)}
+                    onClick={() => setSelectedAsset(asset)}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C81] hover:text-[#0A375E] transition-colors whitespace-nowrap"
                   >
                     <span>Asset Overview</span>

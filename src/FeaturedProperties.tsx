@@ -34,11 +34,11 @@ const PROPERTY_SPECS = [
   { label: 'Building Area', value: '33,000 sq. ft.' },
   { label: 'Zoning', value: 'MR1-1 Industrial / Commercial' },
   { label: 'Corridor Access', value: 'Central LA · Near I-5 & SR-2' },
-  { label: 'Listing Reference', value: 'LoopNet #37865792' },
+  { label: 'Listing Reference', value: 'LoopNet Listing ID: 39147361' },
 ] as const;
 
 const LOOPNET_URL =
-  'https://www.loopnet.com/Listing/1803-N-San-Fernando-Rd-Los-Angeles-CA/37865792/';
+  'https://www.loopnet.com/Listing/1803-N-San-Fernando-Rd-Los-Angeles-CA/39147361/';
 
 const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
   onSelectPropertyInquiry,
