@@ -30,75 +30,75 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     categoryLabel: 'Distribution & Logistics',
     region: 'San Fernando Valley, CA',
     summary:
-      'High-utility industrial warehouse designed for efficient regional freight staging, loading access, and streamlined inventory throughput.',
+      'High-clearance regional distribution warehouse configured for wholesale fulfillment, combining dock-high and ground-level loading with a dedicated trailer staging apron near the I-5 and SR-118 corridors.',
     highlights: [
-      'Direct freeway corridor connectivity',
-      'Functional truck staging and loading access',
-      'Owner-managed preventive maintenance',
+      'Dock-high & grade-level loading bays',
+      'Wide trailer staging & truck turnaround',
+      'Minutes from I-5 & SR-118 interchanges',
     ],
     source: COMPANY_ASSETS.portfolio[0],
   },
   {
     id: 'asset-02',
     code: 'Asset 02',
-    title: 'Chatsworth Commercial & Industrial Complex',
+    title: 'Chatsworth Precision Manufacturing Complex',
     category: 'manufacturing',
     categoryLabel: 'Manufacturing',
     region: 'Chatsworth, CA',
     summary:
-      'Established West Valley industrial asset supporting light manufacturing, fabrication workflows, and integrated administrative office space.',
+      'Heavy-utility West Valley manufacturing plant built for CNC machining, fabrication, and industrial assembly, featuring distributed 3-phase power, M2 zoning, and a fenced rear equipment yard.',
     highlights: [
-      'Industrial zoning for production operations',
-      'Integrated office and warehouse floorplate',
-      'Proactive on-site operations oversight',
+      'Heavy 3-phase electrical distribution',
+      'M2 industrial zoning & fenced yard',
+      'Integrated engineering & shop offices',
     ],
     source: COMPANY_ASSETS.portfolio[1],
   },
   {
     id: 'asset-03',
     code: 'Asset 03',
-    title: 'Greater LA Logistics & Warehouse Center',
+    title: 'Central Los Angeles Infill Logistics Center',
     category: 'distribution',
     categoryLabel: 'Distribution & Logistics',
-    region: 'Greater Los Angeles, CA',
+    region: 'Central Los Angeles, CA',
     summary:
-      'Strategically positioned infill logistics facility serving last-mile distribution and commercial warehousing across Los Angeles County.',
+      'Infill last-mile warehousing facility positioned close to downtown Los Angeles and the I-5 / SR-2 corridors, offering clear-span racking capacity, dual roll-up doors, and striped fleet parking.',
     highlights: [
-      'Central metro distribution positioning',
-      'Clear-span storage efficiency',
-      'Long-term institutional stewardship',
+      'Central LA last-mile reach near I-5 & SR-2',
+      'Clear-span floorplate for pallet racking',
+      'Dual ground-level doors & fleet parking',
     ],
     source: COMPANY_ASSETS.portfolio[2],
   },
   {
     id: 'asset-04',
     code: 'Asset 04',
-    title: 'North Valley Flex Industrial Building',
+    title: 'Chatsworth Commercial Flex Industrial Building',
     category: 'flex',
     categoryLabel: 'Flex Industrial',
-    region: 'San Fernando Valley, CA',
+    region: 'Chatsworth, CA',
     summary:
-      'Adaptable commercial-industrial property configured for growing businesses requiring clean warehouse utility alongside client-facing offices.',
+      'Adaptable flex industrial facility pairing clean rear storage and light assembly bays with climate-controlled front offices, ground-level truck access, and generous visitor and staff parking.',
     highlights: [
-      'Flexible commercial-industrial configuration',
-      'Dedicated tenant parking and yard utility',
-      'Direct leasing and tenant support',
+      'Balanced office-to-warehouse floorplan',
+      'Dedicated staff & customer parking ratio',
+      'Grade-level rear loading with HVAC offices',
     ],
     source: COMPANY_ASSETS.portfolio[3],
   },
   {
     id: 'asset-05',
     code: 'Asset 05',
-    title: 'Southern California Production Facility',
+    title: 'Valley Production & Industrial Storage Facility',
     category: 'manufacturing',
     categoryLabel: 'Manufacturing',
-    region: 'Los Angeles Basin, CA',
+    region: 'San Fernando Valley, CA',
     summary:
-      'Durable industrial asset engineered for dependable daily manufacturing, storage, and long-term business continuity in Southern California.',
+      'Freestanding industrial production and inventory facility featuring reinforced concrete slabs, drive-through roll-up access, secured perimeter parking, and direct access to I-405.',
     highlights: [
-      'Reliable industrial infrastructure',
-      'Maintained by Lippey Operations team',
-      'Long-term tenant partnership focus',
+      'Reinforced slab for heavy shop equipment',
+      'Drive-through loading & secured parking',
+      'Convenient access to I-405 & SR-118',
     ],
     source: COMPANY_ASSETS.portfolio[4],
   },
@@ -142,7 +142,7 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
     setSelectedAsset(null);
     if (onSelectPropertyInquiry) {
       onSelectPropertyInquiry(
-        `Similar Space Inquiry — ${asset.categoryLabel} (${asset.region})`
+        `${asset.code} — ${asset.title} (${asset.region})`
       );
     }
     const contactEl = document.getElementById('contact');
@@ -164,7 +164,7 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
               Our Industrial Portfolio
             </h2>
             <p className="text-base text-slate-600 leading-relaxed">
-              A representative selection of industrial, manufacturing, and warehouse properties actively managed and represented across greater Los Angeles.
+              Selected warehouse, manufacturing, and flex industrial properties across Chatsworth, the San Fernando Valley, and Central Los Angeles.
             </p>
           </div>
 
@@ -250,7 +250,7 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
                   <button
                     type="button"
-                    onClick={() => setSelectedAsset(asset)}
+                    onClick={() => handleRequestSimilar(asset)}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C81] hover:text-[#0A375E] transition-colors whitespace-nowrap"
                   >
                     <span>Asset Overview</span>

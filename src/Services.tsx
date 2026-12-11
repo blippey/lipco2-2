@@ -7,36 +7,36 @@ const CAPABILITIES = [
     title: 'Warehouse & Distribution Leasing',
     scope: 'Logistics & Fulfillment',
     description:
-      'Matching regional distributors and logistics operators with functional warehouse facilities across the San Fernando Valley and central Los Angeles corridors.',
+      'Industrial buildings equipped with dock-high and ground-level loading, functional clear heights, dedicated trailer staging, and direct access to the I-5, SR-118, and I-405 corridors.',
   },
   {
     number: '02',
-    title: 'Manufacturing Facility Placement',
+    title: 'Manufacturing & Flex Placement',
     scope: 'Industrial Production',
     description:
-      'Securing properly zoned manufacturing and light-industrial buildings engineered to support equipment infrastructure, power requirements, and efficient floor workflows.',
+      'Facilities configured with heavy 3-phase power infrastructure, M1, M2, and MR1 zoning compliance, and practical office-to-warehouse ratios suited for fabrication, assembly, and technical operations.',
   },
   {
     number: '03',
-    title: 'Direct Property Operations & Maintenance',
-    scope: 'In-House Stewardship',
+    title: 'In-House Facility Operations',
+    scope: 'Preventive Maintenance',
     description:
-      'Hands-on building care led by our Vice President of Operations, delivering preventive maintenance and responsive support directly from ownership.',
+      'Scheduled roof, HVAC, and paving maintenance programs paired with direct owner-managed CAM administration and rapid internal dispatch whenever building issues arise.',
   },
   {
     number: '04',
-    title: 'Long-Term Lease Advisory & Expansion',
-    scope: 'Tenant Continuity',
+    title: 'Lease Structuring & Tenant Expansion',
+    scope: 'Direct Principal Terms',
     description:
-      'Straightforward lease structuring, renewal planning, and expansion guidance grounded in more than seven decades of Southern California commercial experience.',
+      'Direct principal negotiation with transparent NNN and industrial gross lease structures, alongside portfolio expansion options for growing operators seeking larger footprints.',
   },
 ] as const;
 
 const SECTORS_SERVED = [
   'Regional Distribution & Warehousing',
-  'Light & Precision Manufacturing',
-  'Commercial Storage & Fulfillment',
-  'Flex Industrial & Trade Operations',
+  'Precision & Light Manufacturing',
+  'Commercial Storage & Freight Staging',
+  'Flex Industrial & Technical Operations',
 ] as const;
 
 const Services: React.FC = () => {
@@ -47,16 +47,16 @@ const Services: React.FC = () => {
           {/* Left Marquee Column */}
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-[#0F4C81] mb-3">
-              Core Capabilities · Industrial Specialization
+              Core Capabilities · Operational Standards
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight mb-6">
-              Specializing in Industrial Leasing
+              Industrial Leasing &amp; Facility Standards
             </h2>
             <p className="text-base text-slate-600 leading-relaxed mb-6">
-              The Lippey Company focuses exclusively on industrial leasing and direct property operations, connecting businesses with warehouse, manufacturing, and distribution spaces that support operational efficiency across greater Los Angeles.
+              We focus exclusively on industrial properties—matching businesses with spaces evaluated for loading geometry, electrical capacity, zoning utility, and regional freight connectivity.
             </p>
             <p className="text-sm text-slate-600 leading-relaxed mb-8">
-              Our specialized focus ensures every lease negotiation, space evaluation, and ongoing facility request is handled with practical industrial market expertise.
+              Every lease is backed by direct owner-managed operations, transparent expense accounting, and disciplined preventive maintenance.
             </p>
 
             {/* Operational Sectors Summary */}

@@ -6,21 +6,21 @@ import AssetImage from './AssetImage';
 const INSTITUTIONAL_PILLARS = [
   {
     index: '01',
-    title: 'Direct Principal Representation',
+    title: 'Direct Owner Decision-Making',
     description:
-      'Decades of Southern California industrial ownership and licensed brokerage experience ensure clear communication, direct decision-making, and lease structures aligned with tenant operations.',
+      'Tenants negotiate directly with company principals rather than working through third-party brokerage layers, enabling fast answers on lease structure, tenant improvements, and occupancy schedules.',
   },
   {
     index: '02',
-    title: 'Proactive Facility Stewardship',
+    title: 'Chatsworth Headquarters & Local Oversight',
     description:
-      'Every building in our portfolio is actively maintained with preventive oversight and rapid operational response so businesses stay focused on production and fulfillment.',
+      'Operating from our Chatsworth office keeps ownership close to every building we manage, allowing regular site walks, direct vendor supervision, and immediate operational accountability.',
   },
   {
     index: '03',
-    title: 'Multi-Decade Market Continuity',
+    title: 'Long-Term Tenant Retention',
     description:
-      'Operating continuously since 1947, our deep roots across Chatsworth, the San Fernando Valley, and metro Los Angeles provide dependable stability across every market cycle.',
+      'We structure our portfolio around durable tenant relationships—supporting renewals, adjacent space growth, and predictable building operations that keep established businesses in place.',
   },
 ] as const;
 
@@ -32,17 +32,17 @@ const Team: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b border-slate-200">
           <div className="lg:col-span-6">
             <p className="text-sm font-medium text-[#0F4C81] mb-3">
-              Company Overview · Established 1947
+              Company Overview · Chatsworth Headquarters
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight mb-6">
-              Decades of Trusted Experience in Southern California Real Estate
+              A Principal-Owned Industrial Portfolio Built for Tenant Stability
             </h2>
             <div className="space-y-4 text-base text-slate-600 leading-relaxed max-w-xl">
               <p>
-                Since 1947, The Lippey Company has been a pillar in the Southern California commercial and industrial real estate market. Headquartered in Chatsworth, we provide informed market guidance, direct property ownership oversight, and personalized representation.
+                Headquartered in Chatsworth, The Lippey Company owns and manages an industrial and commercial portfolio across greater Los Angeles. Every leasing decision, capital upgrade, and tenant request is handled directly by ownership without third-party brokerage layers or out-of-market asset managers.
               </p>
               <p>
-                Rather than operating as a high-turnover brokerage, we build enduring tenant relationships grounded in operational reliability, transparent terms, and hands-on stewardship of every industrial facility we represent.
+                That principal-owned operating model prioritizes long-term tenant retention—giving industrial operators clear terms, straightforward renewals, and direct access to the decision-makers responsible for their building.
               </p>
             </div>
           </div>
@@ -102,14 +102,14 @@ const Team: React.FC = () => {
                     Mike Hartt
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                    Our President, Mike Hartt, is a licensed California real estate broker with over 40 years of dedicated commercial and industrial market experience.
+                    As President and licensed California real estate broker, Mike Hartt leads portfolio strategy, direct lease negotiations, and long-term capital planning across The Lippey Company&apos;s holdings.
                   </p>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Under his leadership, The Lippey Company has upheld a reputation for integrity, deep regional market knowledge, and consistently strong results for industrial tenants and partners.
+                    His principal-first approach gives prospective and existing tenants transparent terms, disciplined regional underwriting, and direct executive alignment on every transaction.
                   </p>
                 </div>
-                <div className="pt-5 mt-6 border-t border-slate-200 text-xs text-slate-500 tabular-nums">
-                  40+ Years Industrial Brokerage Experience
+                <div className="pt-5 mt-6 border-t border-slate-200 text-xs text-slate-500">
+                  Principal Brokerage · Leasing &amp; Portfolio Strategy
                 </div>
               </div>
             </article>
@@ -136,10 +136,10 @@ const Team: React.FC = () => {
                     Bill Hunter
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                    Bill Hunter serves as the primary point of contact for all tenant needs, meticulously overseeing property maintenance to ensure every facility operates at peak efficiency.
+                    Bill Hunter serves as the primary operational point of contact for tenants, overseeing preventive building maintenance, vendor coordination, and site standards across every facility.
                   </p>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    With a focus on proactive care and rapid response, Bill ensures every business housed across our portfolio thrives without facility disruptions.
+                    With rapid response times and hands-on oversight, Bill keeps roofs, mechanical systems, and yards performing reliably so tenant businesses operate without disruption.
                   </p>
                 </div>
                 <div className="pt-5 mt-6 border-t border-slate-200">

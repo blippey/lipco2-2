@@ -201,7 +201,7 @@ const Contact: React.FC<ContactProps> = ({ prefilledProperty }) => {
               Connect With The Lippey Company
             </h2>
             <p className="text-base text-slate-600 leading-relaxed mb-10">
-              Let us put more than seven decades of Southern California industrial real estate experience to work for your business. Reach out directly or submit your space requirements.
+              Schedule a property tour, request current availability specs, or submit your space requirements below to connect directly with our leasing and operations team.
             </p>
 
             <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">

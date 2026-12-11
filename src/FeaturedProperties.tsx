@@ -31,10 +31,10 @@ const PROPERTY_GALLERY: readonly GalleryItem[] = [
 
 const PROPERTY_SPECS = [
   { label: 'Offering Status', value: 'Available For Lease' },
-  { label: 'Asset Class', value: 'Industrial / Commercial Warehouse' },
-  { label: 'Market Corridor', value: 'Los Angeles, CA 90065' },
+  { label: 'Building Area', value: '33,000 sq. ft.' },
+  { label: 'Zoning', value: 'MR1-1 Industrial / Commercial' },
+  { label: 'Corridor Access', value: 'Central LA · Near I-5 & SR-2' },
   { label: 'Listing Reference', value: 'LoopNet #37865792' },
-  { label: 'Management', value: 'Direct Stewardship · The Lippey Company' },
 ] as const;
 
 const LOOPNET_URL =
@@ -81,14 +81,14 @@ const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#0F4C81] mb-3">
-              Current Availability · Greater Los Angeles
+              Current Availability · Central Los Angeles
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight">
               Featured Property For Lease
             </h2>
           </div>
           <p className="text-sm md:text-base text-slate-600 max-w-md leading-relaxed">
-            Direct principal representation and responsive facility management for industrial operators seeking central Los Angeles access.
+            33,000 sq. ft. MR1-1 zoned industrial and commercial facility positioned directly off the I-5 and SR-2 interchange.
           </p>
         </div>
 
@@ -158,9 +158,9 @@ const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 mb-3">
                   <span className="text-[#0F4C81] font-semibold">For Lease</span>
                   <span aria-hidden="true">·</span>
-                  <span>Industrial Facility</span>
+                  <span className="tabular-nums">33,000 sq. ft.</span>
                   <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">CA 90065</span>
+                  <span>MR1-1 Zoning</span>
                 </div>
 
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C] tracking-tight mb-2">
@@ -173,7 +173,7 @@ const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                 </p>
 
                 <p className="text-sm md:text-[15px] text-slate-600 leading-relaxed mb-8">
-                  Positioned along the San Fernando Road industrial corridor with convenient connectivity to central Los Angeles transportation arteries. Directly managed by The Lippey Company for responsive operational support.
+                  Offering 33,000 sq. ft. under flexible MR1-1 industrial/commercial zoning, this central Los Angeles property delivers high-visibility frontage along N San Fernando Rd with immediate access to the I-5 and SR-2 freeways for regional distribution, warehousing, or light manufacturing.
                 </p>
 
                 {/* Structured Key-Value Specification Ledger */}
@@ -237,7 +237,7 @@ const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                   1803 N San Fernando Rd — {activePhoto.label}
                 </p>
                 <p className="text-xs text-slate-400">
-                  Los Angeles, CA 90065 · Featured Property For Lease
+                  Los Angeles, CA 90065 · 33,000 sq. ft. · MR1-1 Zoning
                 </p>
               </div>
               <button
