@@ -85,7 +85,7 @@ const Team: React.FC = () => {
               <div className="sm:col-span-5 bg-[#0B192C] min-h-[280px] sm:min-h-full overflow-hidden">
                 <AssetImage
                   source={COMPANY_ASSETS.mikeHartt}
-                  alt="Mike Hartt, President and CEO of The Lippey Company"
+                  alt="Mike Hartt, President of The Lippey Company"
                   variant="portrait"
                   fallbackLabel="Mike Hartt"
                   className="w-full h-full object-cover object-top"
@@ -94,7 +94,7 @@ const Team: React.FC = () => {
               <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
-                    <span className="font-semibold text-[#0F4C81]">President &amp; CEO</span>
+                    <span className="font-semibold text-[#0F4C81]">President</span>
                     <span aria-hidden="true">·</span>
                     <span>Licensed Real Estate Broker</span>
                   </div>
