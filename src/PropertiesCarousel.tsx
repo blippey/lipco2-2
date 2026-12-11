@@ -22,15 +22,15 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
   {
     id: 'asset-01',
     code: 'Asset 01',
-    title: 'San Fernando Valley Distribution Facility',
+    title: 'Central Los Angeles Distribution Facility',
     categoryLabel: 'Distribution & Logistics',
-    region: 'San Fernando Valley, CA',
+    region: 'Central Los Angeles, CA',
     summary:
-      'High-clearance regional distribution warehouse configured for wholesale fulfillment, combining dock-high and ground-level loading with a dedicated trailer staging apron near the I-5 and SR-118 corridors.',
+      'High-clearance regional distribution warehouse configured for wholesale fulfillment, combining dock-high and ground-level loading with a dedicated trailer staging apron near the I-5 and SR-2 corridors.',
     highlights: [
       'Dock-high & grade-level loading bays',
       'Wide trailer staging & truck turnaround',
-      'Minutes from I-5 & SR-118 interchanges',
+      'Minutes from I-5 & SR-2 interchanges',
     ],
     source: COMPANY_ASSETS.portfolio[0],
   },
