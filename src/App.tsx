@@ -19,7 +19,7 @@ const App: React.FC = () => {
         <FeaturedProperties onSelectPropertyInquiry={setSelectedPropertyInquiry} />
         <Team />
         <Services />
-        <PropertiesCarousel onSelectPropertyInquiry={setSelectedPropertyInquiry} />
+        <PropertiesCarousel />
         <Contact prefilledProperty={selectedPropertyInquiry} />
       </main>
       <Footer />

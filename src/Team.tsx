@@ -75,7 +75,7 @@ const Team: React.FC = () => {
               Executive Leadership
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight">
-              Principal Accountability &amp; Operations
+              Accountability &amp; Operations
             </h2>
           </div>
 

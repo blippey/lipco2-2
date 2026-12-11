@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
           </div>
 
           <h1 className="font-serif font-semibold text-white tracking-tight leading-[1.08] text-[clamp(2.5rem,4.6vw,4.25rem)] mb-6">
-            Principal-Owned Industrial &amp; Commercial Properties
+            Industrial &amp; Commercial Properties
           </h1>
 
           <p className="text-lg md:text-xl text-slate-200 leading-relaxed max-w-2xl mb-10 font-normal">

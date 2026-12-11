@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, Expand, X } from 'lucide-react';
+import React from 'react';
 import { COMPANY_ASSETS, type AssetSource } from './assets';
 import AssetImage from './AssetImage';
 
@@ -10,12 +9,7 @@ interface PortfolioAsset {
   readonly categoryLabel: string;
   readonly region: string;
   readonly summary: string;
-  readonly highlights: readonly string[];
   readonly source: AssetSource;
-}
-
-interface PropertiesCarouselProps {
-  onSelectPropertyInquiry?: (inquiryContext: string) => void;
 }
 
 const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
@@ -27,11 +21,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     region: 'Central Los Angeles, CA',
     summary:
       'High-clearance regional distribution warehouse configured for wholesale fulfillment, combining dock-high and ground-level loading with a dedicated trailer staging apron near the I-5 and SR-2 corridors.',
-    highlights: [
-      'Dock-high & grade-level loading bays',
-      'Wide trailer staging & truck turnaround',
-      'Minutes from I-5 & SR-2 interchanges',
-    ],
     source: COMPANY_ASSETS.portfolio[0],
   },
   {
@@ -42,11 +31,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     region: 'Chatsworth, CA',
     summary:
       'Heavy-utility West Valley manufacturing plant built for CNC machining, fabrication, and industrial assembly, featuring distributed 3-phase power, M2 zoning, and a fenced rear equipment yard.',
-    highlights: [
-      'Heavy 3-phase electrical distribution',
-      'M2 industrial zoning & fenced yard',
-      'Integrated engineering & shop offices',
-    ],
     source: COMPANY_ASSETS.portfolio[1],
   },
   {
@@ -57,11 +41,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     region: 'Chatsworth, CA',
     summary:
       'High-utility West Valley industrial building positioned in the Chatsworth business corridor near SR-118, offering clear-span floorplate flexibility, dual ground-level roll-up doors, and abundant striped parking.',
-    highlights: [
-      'Chatsworth corridor access near SR-118',
-      'Clear-span floorplate for flexible operations',
-      'Dual ground-level doors & striped parking',
-    ],
     source: COMPANY_ASSETS.portfolio[2],
   },
   {
@@ -72,11 +51,6 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     region: 'Chatsworth, CA',
     summary:
       'Adaptable flex industrial facility pairing clean rear storage and light assembly bays with climate-controlled front offices, ground-level truck access, and generous visitor and staff parking.',
-    highlights: [
-      'Balanced office-to-warehouse floorplan',
-      'Dedicated staff & customer parking ratio',
-      'Grade-level rear loading with HVAC offices',
-    ],
     source: COMPANY_ASSETS.portfolio[3],
   },
   {
@@ -87,49 +61,11 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
     region: 'Central Los Angeles, CA',
     summary:
       'Freestanding industrial production and studio-grade facility along the Northeast / Central Los Angeles corridor, featuring reinforced concrete slabs, drive-through roll-up access, secured perimeter parking, and immediate access to I-5 and SR-2.',
-    highlights: [
-      'Reinforced slab for heavy shop & production use',
-      'Drive-through loading & secured parking',
-      'Immediate access to I-5 & SR-2 corridors',
-    ],
     source: COMPANY_ASSETS.portfolio[4],
   },
 ];
 
-const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
-  onSelectPropertyInquiry,
-}) => {
-  const [selectedAsset, setSelectedAsset] = useState<PortfolioAsset | null>(null);
-
-  useEffect(() => {
-    if (!selectedAsset) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedAsset(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [selectedAsset]);
-
-  const handleRequestSimilar = (asset: PortfolioAsset) => {
-    setSelectedAsset(null);
-    if (onSelectPropertyInquiry) {
-      onSelectPropertyInquiry(
-        `${asset.code} — ${asset.title} (${asset.region})`
-      );
-    }
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
+const PropertiesCarousel: React.FC = () => {
   return (
     <section id="portfolio" className="py-20 md:py-28 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -151,161 +87,42 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
           {PORTFOLIO_ASSETS.map((asset) => (
             <article
               key={asset.id}
-              className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-colors duration-150 hover:border-slate-300"
+              className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedAsset(asset)}
-                className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B192C] text-left focus-visible:outline-none"
-                aria-label={`Inspect ${asset.title}`}
-              >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B192C]">
                 <AssetImage
                   source={asset.source}
                   alt={`${asset.title} in ${asset.region}`}
                   fallbackLabel={asset.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#071220]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  aria-hidden="true"
-                />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#0B192C]/85 text-white text-xs font-medium px-3 py-1.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Inspect</span>
-                </span>
-              </button>
+              </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2.5">
-                    <span className="font-mono tabular-nums text-slate-400">
-                      {asset.code}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-medium text-[#0F4C81]">
-                      {asset.categoryLabel}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{asset.region}</span>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-semibold text-[#0B192C] leading-snug mb-3">
-                    {asset.title}
-                  </h3>
-
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                    {asset.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedAsset(asset)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C81] hover:text-[#0A375E] transition-colors whitespace-nowrap"
-                  >
-                    <span>Asset Overview</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                  <span className="text-xs text-slate-400 whitespace-nowrap">
-                    Managed Portfolio
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2.5">
+                  <span className="font-mono tabular-nums text-slate-400">
+                    {asset.code}
                   </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-medium text-[#0F4C81]">
+                    {asset.categoryLabel}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{asset.region}</span>
                 </div>
+
+                <h3 className="font-serif text-xl font-semibold text-[#0B192C] leading-snug mb-3">
+                  {asset.title}
+                </h3>
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {asset.summary}
+                </p>
               </div>
             </article>
           ))}
         </div>
       </div>
-
-      {/* Asset Detail Modal */}
-      {selectedAsset && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedAsset.title}
-          className="fixed inset-0 z-50 bg-[#071220]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
-          onClick={() => setSelectedAsset(null)}
-        >
-          <div
-            className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Pinned Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 shrink-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="font-mono tabular-nums">{selectedAsset.code}</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#0F4C81]">
-                  {selectedAsset.categoryLabel}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{selectedAsset.region}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedAsset(null)}
-                aria-label="Close asset detail"
-                className="inline-flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors shrink-0"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Scrollable Body */}
-            <div className="overflow-y-auto min-h-0 flex-1">
-              <div className="h-52 sm:h-64 md:h-72 w-full bg-[#0B192C] overflow-hidden">
-                <AssetImage
-                  source={selectedAsset.source}
-                  alt={`${selectedAsset.title} in ${selectedAsset.region}`}
-                  fallbackLabel={selectedAsset.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="p-6">
-                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0B192C] mb-2.5">
-                  {selectedAsset.title}
-                </h3>
-                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-5">
-                  {selectedAsset.summary}
-                </p>
-
-                <div className="border-t border-slate-200 pt-4">
-                  <p className="text-xs font-semibold text-slate-500 mb-2.5">
-                    Operational Highlights
-                  </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-700">
-                    {selectedAsset.highlights.map((item) => (
-                      <li key={item} className="leading-snug">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Pinned Footer Actions */}
-            <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleRequestSimilar(selectedAsset)}
-                className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-[#0A375E] text-white text-sm font-semibold px-6 py-2.5 rounded-md transition-colors duration-150 whitespace-nowrap"
-              >
-                <span>Inquire About Similar Space</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedAsset(null)}
-                className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };
