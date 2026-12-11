@@ -52,15 +52,15 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
   {
     id: 'asset-03',
     code: 'Asset 03',
-    title: 'Central Los Angeles Infill Logistics Center',
+    title: 'Chatsworth Clear-Span Commercial Facility',
     categoryLabel: 'Distribution & Logistics',
-    region: 'Central Los Angeles, CA',
+    region: 'Chatsworth, CA',
     summary:
-      'Infill last-mile warehousing facility positioned close to downtown Los Angeles and the I-5 / SR-2 corridors, offering clear-span racking capacity, dual roll-up doors, and striped fleet parking.',
+      'High-utility West Valley industrial building positioned in the Chatsworth business corridor near SR-118, offering clear-span floorplate flexibility, dual ground-level roll-up doors, and abundant striped parking.',
     highlights: [
-      'Central LA last-mile reach near I-5 & SR-2',
-      'Clear-span floorplate for pallet racking',
-      'Dual ground-level doors & fleet parking',
+      'Chatsworth corridor access near SR-118',
+      'Clear-span floorplate for flexible operations',
+      'Dual ground-level doors & striped parking',
     ],
     source: COMPANY_ASSETS.portfolio[2],
   },
@@ -82,15 +82,15 @@ const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
   {
     id: 'asset-05',
     code: 'Asset 05',
-    title: 'Valley Production & Industrial Storage Facility',
+    title: 'Central Los Angeles Production & Industrial Facility',
     categoryLabel: 'Manufacturing',
-    region: 'San Fernando Valley, CA',
+    region: 'Central Los Angeles, CA',
     summary:
-      'Freestanding industrial production and inventory facility featuring reinforced concrete slabs, drive-through roll-up access, secured perimeter parking, and direct access to I-405.',
+      'Freestanding industrial production and studio-grade facility along the Northeast / Central Los Angeles corridor, featuring reinforced concrete slabs, drive-through roll-up access, secured perimeter parking, and immediate access to I-5 and SR-2.',
     highlights: [
-      'Reinforced slab for heavy shop equipment',
+      'Reinforced slab for heavy shop & production use',
       'Drive-through loading & secured parking',
-      'Convenient access to I-405 & SR-118',
+      'Immediate access to I-5 & SR-2 corridors',
     ],
     source: COMPANY_ASSETS.portfolio[4],
   },
