@@ -1,6 +1,6 @@
 {
   "name": "Lipco",
-  "description": "",
+  "description": "The Lippey Company — Industrial and commercial real estate leasing, property management, and asset stewardship across greater Los Angeles since 1947.",
   "requestFramePermissions": [
     "camera",
     "microphone"

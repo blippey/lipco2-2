@@ -1,72 +1,339 @@
+import React, { useState } from 'react';
+import { ArrowRight, Expand, X } from 'lucide-react';
+import { COMPANY_ASSETS, type AssetSource } from './assets';
+import AssetImage from './AssetImage';
 
-import React, { useRef } from 'react';
+type AssetCategory = 'all' | 'distribution' | 'manufacturing' | 'flex';
 
-const assetBase = 'https://github.com/blippey/lipco-assets/blob/d8d0afa4117a419e95e41aaacbef6e5ba170e212/';
+interface PortfolioAsset {
+  readonly id: string;
+  readonly code: string;
+  readonly title: string;
+  readonly category: Exclude<AssetCategory, 'all'>;
+  readonly categoryLabel: string;
+  readonly region: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly source: AssetSource;
+}
 
-const PROPERTIES = [
-  { id: 1, img: `${assetBase}2.avif?raw=true` },
-  { id: 2, img: `${assetBase}3.jpg?raw=true` },
-  { id: 3, img: `${assetBase}4.jpg?raw=true` },
-  { id: 4, img: `${assetBase}5.jpg?raw=true` },
-  { id: 5, img: `${assetBase}6.jpg?raw=true` },
+interface PropertiesCarouselProps {
+  onSelectPropertyInquiry?: (inquiryContext: string) => void;
+}
+
+const PORTFOLIO_ASSETS: readonly PortfolioAsset[] = [
+  {
+    id: 'asset-01',
+    code: 'Asset 01',
+    title: 'San Fernando Valley Distribution Facility',
+    category: 'distribution',
+    categoryLabel: 'Distribution & Logistics',
+    region: 'San Fernando Valley, CA',
+    summary:
+      'High-utility industrial warehouse designed for efficient regional freight staging, loading access, and streamlined inventory throughput.',
+    highlights: [
+      'Direct freeway corridor connectivity',
+      'Functional truck staging and loading access',
+      'Owner-managed preventive maintenance',
+    ],
+    source: COMPANY_ASSETS.portfolio[0],
+  },
+  {
+    id: 'asset-02',
+    code: 'Asset 02',
+    title: 'Chatsworth Commercial & Industrial Complex',
+    category: 'manufacturing',
+    categoryLabel: 'Manufacturing',
+    region: 'Chatsworth, CA',
+    summary:
+      'Established West Valley industrial asset supporting light manufacturing, fabrication workflows, and integrated administrative office space.',
+    highlights: [
+      'Industrial zoning for production operations',
+      'Integrated office and warehouse floorplate',
+      'Proactive on-site operations oversight',
+    ],
+    source: COMPANY_ASSETS.portfolio[1],
+  },
+  {
+    id: 'asset-03',
+    code: 'Asset 03',
+    title: 'Greater LA Logistics & Warehouse Center',
+    category: 'distribution',
+    categoryLabel: 'Distribution & Logistics',
+    region: 'Greater Los Angeles, CA',
+    summary:
+      'Strategically positioned infill logistics facility serving last-mile distribution and commercial warehousing across Los Angeles County.',
+    highlights: [
+      'Central metro distribution positioning',
+      'Clear-span storage efficiency',
+      'Long-term institutional stewardship',
+    ],
+    source: COMPANY_ASSETS.portfolio[2],
+  },
+  {
+    id: 'asset-04',
+    code: 'Asset 04',
+    title: 'North Valley Flex Industrial Building',
+    category: 'flex',
+    categoryLabel: 'Flex Industrial',
+    region: 'San Fernando Valley, CA',
+    summary:
+      'Adaptable commercial-industrial property configured for growing businesses requiring clean warehouse utility alongside client-facing offices.',
+    highlights: [
+      'Flexible commercial-industrial configuration',
+      'Dedicated tenant parking and yard utility',
+      'Direct leasing and tenant support',
+    ],
+    source: COMPANY_ASSETS.portfolio[3],
+  },
+  {
+    id: 'asset-05',
+    code: 'Asset 05',
+    title: 'Southern California Production Facility',
+    category: 'manufacturing',
+    categoryLabel: 'Manufacturing',
+    region: 'Los Angeles Basin, CA',
+    summary:
+      'Durable industrial asset engineered for dependable daily manufacturing, storage, and long-term business continuity in Southern California.',
+    highlights: [
+      'Reliable industrial infrastructure',
+      'Maintained by Lippey Operations team',
+      'Long-term tenant partnership focus',
+    ],
+    source: COMPANY_ASSETS.portfolio[4],
+  },
 ];
 
-const PropertiesCarousel: React.FC = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+const FILTER_OPTIONS: readonly { value: AssetCategory; label: string }[] = [
+  { value: 'all', label: 'All Portfolio Assets' },
+  { value: 'distribution', label: 'Distribution & Logistics' },
+  { value: 'manufacturing', label: 'Manufacturing' },
+  { value: 'flex', label: 'Flex Industrial' },
+];
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const scrollTo = direction === 'left' ? scrollLeft - clientWidth / 2 : scrollLeft + clientWidth / 2;
-      scrollRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
+const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
+  onSelectPropertyInquiry,
+}) => {
+  const [activeFilter, setActiveFilter] = useState<AssetCategory>('all');
+  const [selectedAsset, setSelectedAsset] = useState<PortfolioAsset | null>(null);
+
+  const visibleAssets =
+    activeFilter === 'all'
+      ? PORTFOLIO_ASSETS
+      : PORTFOLIO_ASSETS.filter((asset) => asset.category === activeFilter);
+
+  const handleRequestSimilar = (asset: PortfolioAsset) => {
+    setSelectedAsset(null);
+    if (onSelectPropertyInquiry) {
+      onSelectPropertyInquiry(
+        `Similar Space Inquiry — ${asset.categoryLabel} (${asset.region})`
+      );
+    }
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="properties" className="py-24 bg-slate-900 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+    <section id="portfolio" className="py-20 md:py-28 bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Section Header + Filter Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-4">Our Portfolio</h2>
-            <p className="text-slate-400 text-lg">A selection of high-quality industrial assets we actively manage and represent.</p>
+            <p className="text-sm font-medium text-[#0F4C81] mb-3">
+              Representative Portfolio · Managed Industrial Assets
+            </p>
+            <h2 className="font-serif text-3xl md:text-4xl font-semibold text-[#0B192C] tracking-tight mb-4">
+              Our Industrial Portfolio
+            </h2>
+            <p className="text-base text-slate-600 leading-relaxed">
+              A representative selection of industrial, manufacturing, and warehouse properties actively managed and represented across greater Los Angeles.
+            </p>
           </div>
-          <div className="flex space-x-3">
-            <button 
-              onClick={() => scroll('left')}
-              className="p-4 bg-slate-800 hover:bg-slate-700 text-white rounded-full transition-colors border border-slate-700 shadow-lg"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
-            </button>
-            <button 
-              onClick={() => scroll('right')}
-              className="p-4 bg-slate-800 hover:bg-slate-700 text-white rounded-full transition-colors border border-slate-700 shadow-lg"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
-            </button>
+
+          {/* Interactive Filter Controls */}
+          <div
+            role="group"
+            aria-label="Filter portfolio by asset category"
+            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg self-start lg:self-end"
+          >
+            {FILTER_OPTIONS.map((option) => {
+              const isSelected = activeFilter === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setActiveFilter(option.value)}
+                  aria-pressed={isSelected}
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                    isSelected
+                      ? 'bg-white text-[#0B192C] shadow-xs'
+                      : 'text-slate-600 hover:text-[#0B192C]'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div 
-          ref={scrollRef}
-          className="flex overflow-x-auto gap-8 pb-10 hide-scrollbar snap-x"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {PROPERTIES.map((prop) => (
-            <div 
-              key={prop.id} 
-              className="min-w-[320px] md:min-w-[450px] snap-center group cursor-pointer"
+        {/* Structured Property Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {visibleAssets.map((asset) => (
+            <article
+              key={asset.id}
+              className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-colors duration-150 hover:border-slate-300"
             >
-              <div className="relative overflow-hidden rounded-2xl aspect-video">
-                <img 
-                  src={prop.img} 
-                  alt={`Property ${prop.id}`} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              <button
+                type="button"
+                onClick={() => setSelectedAsset(asset)}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B192C] text-left focus-visible:outline-none"
+                aria-label={`Inspect ${asset.title}`}
+              >
+                <AssetImage
+                  source={asset.source}
+                  alt={`${asset.title} in ${asset.region}`}
+                  fallbackLabel={asset.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#071220]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  aria-hidden="true"
+                />
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#0B192C]/85 text-white text-xs font-medium px-3 py-1.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Inspect</span>
+                </span>
+              </button>
+
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2.5">
+                    <span className="font-mono tabular-nums text-slate-400">
+                      {asset.code}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-medium text-[#0F4C81]">
+                      {asset.categoryLabel}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{asset.region}</span>
+                  </div>
+
+                  <h3 className="font-serif text-xl font-semibold text-[#0B192C] leading-snug mb-3">
+                    {asset.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                    {asset.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedAsset(asset)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C81] hover:text-[#0A375E] transition-colors whitespace-nowrap"
+                  >
+                    <span>Asset Overview</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <span className="text-xs text-slate-400 whitespace-nowrap">
+                    Managed Portfolio
+                  </span>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
+
+      {/* Asset Detail Modal */}
+      {selectedAsset && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAsset.title}
+          className="fixed inset-0 z-50 bg-[#071220]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setSelectedAsset(null)}
+        >
+          <div
+            className="bg-white border border-slate-200 rounded-xl max-w-3xl w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <span className="font-mono tabular-nums">{selectedAsset.code}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-[#0F4C81]">
+                  {selectedAsset.categoryLabel}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{selectedAsset.region}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedAsset(null)}
+                aria-label="Close asset detail"
+                className="inline-flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="aspect-[16/9] bg-[#0B192C]">
+              <AssetImage
+                source={selectedAsset.source}
+                alt={`${selectedAsset.title} in ${selectedAsset.region}`}
+                fallbackLabel={selectedAsset.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <h3 className="font-serif text-2xl font-semibold text-[#0B192C] mb-3">
+                {selectedAsset.title}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                {selectedAsset.summary}
+              </p>
+
+              <div className="border-t border-slate-200 pt-5 mb-6">
+                <p className="text-xs font-semibold text-slate-500 mb-3">
+                  Operational Highlights
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-slate-700">
+                  {selectedAsset.highlights.map((item) => (
+                    <li key={item} className="leading-snug">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleRequestSimilar(selectedAsset)}
+                  className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-[#0A375E] text-white text-sm font-semibold px-6 py-3 rounded-md transition-colors duration-150 whitespace-nowrap"
+                >
+                  <span>Inquire About Similar Space</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedAsset(null)}
+                  className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

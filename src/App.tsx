@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
 import FeaturedProperties from './FeaturedProperties';
@@ -9,16 +9,18 @@ import Contact from './Contact';
 import Footer from './Footer';
 
 const App: React.FC = () => {
+  const [selectedPropertyInquiry, setSelectedPropertyInquiry] = useState<string>('');
+
   return (
-    <div className="min-h-screen flex flex-col selection:bg-blue-500/30">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar />
       <main className="flex-grow">
         <Hero />
-        <FeaturedProperties />
+        <FeaturedProperties onSelectPropertyInquiry={setSelectedPropertyInquiry} />
         <Team />
         <Services />
-        <PropertiesCarousel />
-        <Contact />
+        <PropertiesCarousel onSelectPropertyInquiry={setSelectedPropertyInquiry} />
+        <Contact prefilledProperty={selectedPropertyInquiry} />
       </main>
       <Footer />
     </div>
