@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, Expand, X } from 'lucide-react';
 import { COMPANY_ASSETS, type AssetSource } from './assets';
 import AssetImage from './AssetImage';
@@ -116,6 +116,22 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
 }) => {
   const [activeFilter, setActiveFilter] = useState<AssetCategory>('all');
   const [selectedAsset, setSelectedAsset] = useState<PortfolioAsset | null>(null);
+
+  useEffect(() => {
+    if (!selectedAsset) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedAsset(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedAsset]);
 
   const visibleAssets =
     activeFilter === 'all'
@@ -256,15 +272,16 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={selectedAsset.title}
-          className="fixed inset-0 z-50 bg-[#071220]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#071220]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           onClick={() => setSelectedAsset(null)}
         >
           <div
-            className="bg-white border border-slate-200 rounded-xl max-w-3xl w-full overflow-hidden shadow-2xl"
+            className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+            {/* Pinned Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span className="font-mono tabular-nums">{selectedAsset.code}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-semibold text-[#0F4C81]">
@@ -277,59 +294,63 @@ const PropertiesCarousel: React.FC<PropertiesCarouselProps> = ({
                 type="button"
                 onClick={() => setSelectedAsset(null)}
                 aria-label="Close asset detail"
-                className="inline-flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="aspect-[16/9] bg-[#0B192C]">
-              <AssetImage
-                source={selectedAsset.source}
-                alt={`${selectedAsset.title} in ${selectedAsset.region}`}
-                fallbackLabel={selectedAsset.title}
-                className="w-full h-full object-cover"
-              />
+            {/* Scrollable Body */}
+            <div className="overflow-y-auto min-h-0 flex-1">
+              <div className="h-52 sm:h-64 md:h-72 w-full bg-[#0B192C] overflow-hidden">
+                <AssetImage
+                  source={selectedAsset.source}
+                  alt={`${selectedAsset.title} in ${selectedAsset.region}`}
+                  fallbackLabel={selectedAsset.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-6">
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0B192C] mb-2.5">
+                  {selectedAsset.title}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-5">
+                  {selectedAsset.summary}
+                </p>
+
+                <div className="border-t border-slate-200 pt-4">
+                  <p className="text-xs font-semibold text-slate-500 mb-2.5">
+                    Operational Highlights
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-700">
+                    {selectedAsset.highlights.map((item) => (
+                      <li key={item} className="leading-snug">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
 
-            <div className="p-6 sm:p-8">
-              <h3 className="font-serif text-2xl font-semibold text-[#0B192C] mb-3">
-                {selectedAsset.title}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                {selectedAsset.summary}
-              </p>
-
-              <div className="border-t border-slate-200 pt-5 mb-6">
-                <p className="text-xs font-semibold text-slate-500 mb-3">
-                  Operational Highlights
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-slate-700">
-                  {selectedAsset.highlights.map((item) => (
-                    <li key={item} className="leading-snug">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => handleRequestSimilar(selectedAsset)}
-                  className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-[#0A375E] text-white text-sm font-semibold px-6 py-3 rounded-md transition-colors duration-150 whitespace-nowrap"
-                >
-                  <span>Inquire About Similar Space</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedAsset(null)}
-                  className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
-                >
-                  Close
-                </button>
-              </div>
+            {/* Pinned Footer Actions */}
+            <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleRequestSimilar(selectedAsset)}
+                className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-[#0A375E] text-white text-sm font-semibold px-6 py-2.5 rounded-md transition-colors duration-150 whitespace-nowrap"
+              >
+                <span>Inquire About Similar Space</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedAsset(null)}
+                className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>
